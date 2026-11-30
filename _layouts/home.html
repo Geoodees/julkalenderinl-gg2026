@@ -19,7 +19,7 @@
       <p class="lede">En liten samling texter. Läs i den ordning du vill, eller börja där blicken fastnar.</p>
     </div>
     <section class="entries" aria-label="Inlägg">
-      {% assign entries = site.essays | sort: 'date' | reverse %}
+      {% assign entries = site.posts | sort: 'date' | reverse %}
       {% for essay in entries %}
       <article class="entry">
         {% if essay.cover %}
