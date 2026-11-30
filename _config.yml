@@ -1,7 +1,7 @@
 title: "Test"
 description: "Blogg"
-baseurl: ""
-url: ""
+baseurl: "/julkalenderinl-gg2026"
+url: "https://geoodees.github.io/"
 markdown: kramdown
 permalink: /:categories/:title/
 defaults:
