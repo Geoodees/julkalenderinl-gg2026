@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="site-note">{{ site.description }}</p>
+  </header>
+  <main class="home">
+    <div class="intro">
+      <p class="eyebrow">ANTECKNINGAR · BILDER · ESSÄER</p>
+      <h1>Ett samlat rum<br>för några berättelser.</h1>
+      <p class="lede">En liten samling texter. Läs i den ordning du vill, eller börja där blicken fastnar.</p>
+    </div>
+    <section class="entries" aria-label="Inlägg">
+      {% assign entries = site.essays | sort: 'date' | reverse %}
+      {% for essay in entries %}
+      <article class="entry">
+        {% if essay.cover %}
+        <a class="entry-image" href="{{ essay.url | relative_url }}"><img src="{{ essay.cover | relative_url }}" alt=""></a>
+        {% endif %}
+        <div class="entry-meta">{{ essay.date | date: "%-d %B %Y" }}</div>
+        <h2><a href="{{ essay.url | relative_url }}">{{ essay.title }}</a></h2>
+        {% if essay.excerpt_text %}<p>{{ essay.excerpt_text }}</p>{% endif %}
+        <a class="read-link" href="{{ essay.url | relative_url }}">Läs texten ↗</a>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <footer class="site-footer">© {{ site.title }} · {{ site.time | date: "%Y" }}</footer>
+</body>
+</html>

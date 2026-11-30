@@ -1,0 +1,12 @@
+title: "Test"
+description: "Blogg"
+baseurl: ""
+url: ""
+markdown: kramdown
+permalink: /:categories/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: essay
